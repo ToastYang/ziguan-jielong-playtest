@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>字罐接龙 · 江南灯市试玩</title>
+  <title>字罐接龙 · 墨团灯市试玩</title>
   <meta name="theme-color" content="#142e38">
   <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,9 +28,11 @@
   <link rel="preload" as="fetch" crossorigin href="assets/resources/config.json">
   <link rel="preload" as="script" crossorigin href="assets/main/index.js">
   <link rel="preload" as="script" crossorigin href="assets/resources/index.js">
-  <!-- The native URLs follow the two art asset UUIDs for the unversioned web build. -->
-  <link rel="preload" as="image" crossorigin href="assets/main/native/d6/d6be7c64-68cb-499f-b69e-3c8ce583a024.jpg">
-  <link rel="preload" as="image" crossorigin href="assets/main/native/82/82abc2b4-8fbc-4e7f-aa59-f408fe0f2299.png">
+  <link rel="preload" as="image" crossorigin href="assets/main/native/dd/dd2633f6-f6af-4cf5-a8d0-68faf7235bfb.jpg">
+  <link rel="preload" as="image" crossorigin href="assets/main/native/36/366345ff-7248-4229-beb7-34856dfbe062.png">
+  <link rel="preload" as="image" crossorigin href="assets/main/native/d7/d7d5b629-739f-4b13-9936-e6fe41346f7d.png">
+  <link rel="preload" as="image" crossorigin href="assets/main/native/2b/2b1b3712-b6b2-40d6-a0ec-0e1af165d33e.jpg">
+  <link rel="preload" as="image" crossorigin href="assets/main/native/7d/7da5abde-e7f4-4aad-bbbb-efbd4619ab92.jpg">
   <link rel="stylesheet" href="style.css">
   <style>
     body { background: #132e39; }
@@ -39,8 +41,9 @@
       position:fixed; inset:0; pointer-events:none; display:flex; flex-direction:column;
       align-items:center; justify-content:center; color:#fff3d6;
       font-family:"Songti SC","Noto Serif CJK SC",serif;
-      background:radial-gradient(ellipse at 50% 45%,#24575a 0,#132f39 62%,#101f2c);
+      background:linear-gradient(#092b4a33,#07344ed9), url("assets/main/native/dd/dd2633f6-f6af-4cf5-a8d0-68faf7235bfb.jpg") center/cover, #132f39;
     }
+    #welcome::before { content:""; width:clamp(112px,33vw,182px); aspect-ratio:1; margin-bottom:.6rem; background:url("assets/main/native/d7/d7d5b629-739f-4b13-9936-e6fe41346f7d.png") left top / 200% 200% no-repeat; }
     #welcome b { display:inline-block; padding:.54rem .45rem; background:#ffefca;
       margin:0 .17rem; border-radius:.48rem; color:#15373a; font-size:clamp(25px,8vw,40px);
       box-shadow:0 4px #bd8d50,0 9px 17px #06161e99; }
@@ -51,10 +54,10 @@
 </head>
 <body>
   <div id="welcome" role="status">
-    <span>江南灯市</span>
+    <span>墨团灯市</span>
     <div><b>字</b><b>罐</b><b>接</b><b>龙</b></div>
     <p>轻点收字，拖到灯签指定去向</p>
-    <small>正在打开字罐…</small>
+    <small>墨团正在开罐…</small>
   </div>
   <div id="GameDiv" cc_exact_fit_screen="true">
     <div id="Cocos3dGameContainer">
