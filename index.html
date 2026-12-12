@@ -2,48 +2,65 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="theme-color" content="#142e38">
-
   <title>字罐接龙 · 江南灯市试玩</title>
-
-  <!--http://www.html5rocks.com/en/mobile/mobifying/-->
-  <meta name="viewport"
-        content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true"/>
-
-  <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
+  <meta name="theme-color" content="#142e38">
+  <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
-
-  <!-- force webkit on 360 -->
-  <meta name="renderer" content="webkit"/>
-  <meta name="force-rendering" content="webkit"/>
-  <!-- force edge on IE -->
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-  <meta name="msapplication-tap-highlight" content="no">
-
-  <!-- force full screen on some browser -->
-  <meta name="full-screen" content="yes"/>
-  <meta name="x5-fullscreen" content="true"/>
-  <meta name="360-fullscreen" content="true"/>
-
-  <!--fix fireball/issues/3568 -->
-  <!--<meta name="browsermode" content="application">-->
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta name="full-screen" content="yes">
+  <meta name="x5-fullscreen" content="true">
+  <meta name="360-fullscreen" content="true">
   <meta name="x5-page-mode" content="app">
-
-  <!--<link rel="apple-touch-icon" href=".png" />-->
-  <!--<link rel="apple-touch-icon-precomposed" href=".png" />-->
-
-  <link rel="stylesheet" type="text/css" href="style.css"/>
-
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' fill='%23a44336' rx='14'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='%23ffedca' font-size='44'%3E%E5%AD%97%3C/text%3E%3C/svg%3E">
+  <!-- Request static resources as soon as the page opens. Cocos still owns loading and startup. -->
+  <link rel="preload" as="script" href="cocos-js/cc.js">
+  <link rel="preload" as="script" href="application.js">
+  <link rel="preload" as="script" href="index.js">
+  <link rel="preload" as="fetch" crossorigin href="src/settings.json">
+  <link rel="preload" as="fetch" crossorigin href="src/effect.bin">
+  <link rel="preload" as="fetch" crossorigin href="assets/internal/config.json">
+  <link rel="preload" as="script" crossorigin href="assets/internal/index.js">
+  <link rel="preload" as="fetch" crossorigin href="assets/main/config.json">
+  <link rel="preload" as="fetch" crossorigin href="assets/resources/config.json">
+  <link rel="preload" as="script" crossorigin href="assets/main/index.js">
+  <link rel="preload" as="script" crossorigin href="assets/resources/index.js">
+  <!-- The native URLs follow the two art asset UUIDs for the unversioned web build. -->
+  <link rel="preload" as="image" crossorigin href="assets/main/native/d6/d6be7c64-68cb-499f-b69e-3c8ce583a024.jpg">
+  <link rel="preload" as="image" crossorigin href="assets/main/native/82/82abc2b4-8fbc-4e7f-aa59-f408fe0f2299.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #132e39; }
+    #GameDiv { position:relative; z-index:1; }
+    #welcome {
+      position:fixed; inset:0; pointer-events:none; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; color:#fff3d6;
+      font-family:"Songti SC","Noto Serif CJK SC",serif;
+      background:radial-gradient(ellipse at 50% 45%,#24575a 0,#132f39 62%,#101f2c);
+    }
+    #welcome b { display:inline-block; padding:.54rem .45rem; background:#ffefca;
+      margin:0 .17rem; border-radius:.48rem; color:#15373a; font-size:clamp(25px,8vw,40px);
+      box-shadow:0 4px #bd8d50,0 9px 17px #06161e99; }
+    #welcome span { color:#ffd28b; letter-spacing:.4em; margin:0 0 1.8rem .4em; }
+    #welcome p { font-size:clamp(15px,4vw,20px); margin:2.4em 0 1em; }
+    #welcome small { color:#b9ded4; font-family:sans-serif; }
+  </style>
 </head>
 <body>
+  <div id="welcome" role="status">
+    <span>江南灯市</span>
+    <div><b>字</b><b>罐</b><b>接</b><b>龙</b></div>
+    <p>轻点收字，拖到灯签指定去向</p>
+    <small>正在打开字罐…</small>
+  </div>
   <div id="GameDiv" cc_exact_fit_screen="true">
-      <div id="Cocos3dGameContainer">
-        <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
-      </div>
+    <div id="Cocos3dGameContainer">
+      <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
     </div>
+  </div>
   
 
 <!-- Polyfills bundle. -->
